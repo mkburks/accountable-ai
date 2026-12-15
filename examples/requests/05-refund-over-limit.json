@@ -1,0 +1,1 @@
+{"agent_id":"agt_refund_bot","action":"refund.issue","resource":"order/7802","records_affected":1,"amount_usd":25000,"reversible":"none","data_sensitivity":"internal","confidence":0.9,"context":"Enterprise customer disputes invoice."}

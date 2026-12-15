@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mkburks/accountable-ai/schemas/agent-identity.schema.json",
+  "title": "Agent Identity",
+  "description": "Directory entry for one AI agent. No anonymous bots.",
+  "type": "object",
+  "required": ["id", "owner", "purpose", "org_unit", "groups", "expires"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^agt_[a-z0-9_]+$" },
+    "owner": { "type": "string", "description": "Accountable human. The agent never exceeds this person's permissions." },
+    "purpose": { "type": "string", "minLength": 5 },
+    "org_unit": { "type": "string" },
+    "groups": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "expires": { "type": "string", "format": "date", "description": "Set 90 days out. Renew at each access review." },
+    "disabled": { "type": "boolean", "default": false }
+  },
+  "additionalProperties": false
+}

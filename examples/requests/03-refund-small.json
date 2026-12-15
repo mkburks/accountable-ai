@@ -1,0 +1,1 @@
+{"agent_id":"agt_refund_bot","action":"refund.issue","resource":"order/7731","records_affected":1,"amount_usd":45,"reversible":"partial","data_sensitivity":"internal","confidence":0.93,"context":"Item arrived damaged; photo attached; within 30-day window."}

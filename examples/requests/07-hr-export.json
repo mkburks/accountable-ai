@@ -1,0 +1,1 @@
+{"agent_id":"agt_hr_helper","action":"data.export_external","resource":"benefits-vendor","records_affected":240,"amount_usd":0,"reversible":"none","data_sensitivity":"regulated","confidence":0.9,"context":"Vendor asked for employee census file."}

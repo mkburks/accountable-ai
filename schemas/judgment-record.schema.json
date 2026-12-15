@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mkburks/accountable-ai/schemas/judgment-record.schema.json",
+  "title": "Judgment Record",
+  "description": "Audit receipt for one action an AI agent attempted.",
+  "type": "object",
+  "required": ["record_id", "timestamp", "agent_id", "owner", "action", "observed", "factor_scores", "tier", "decision", "rules_applied", "approval"],
+  "properties": {
+    "record_id": { "type": "string", "pattern": "^jr_[0-9a-f]{16}$" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "agent_id": { "type": "string" },
+    "owner": { "type": ["string", "null"], "description": "Accountable human. Null only when the agent is unregistered." },
+    "action": { "type": "string", "examples": ["refund.issue"] },
+    "resource": { "type": ["string", "null"] },
+    "observed": { "type": "string", "description": "What the agent saw when it decided." },
+    "factor_scores": {
+      "type": "object",
+      "required": ["reversibility", "blast_radius", "financial_exposure", "data_sensitivity", "confidence"],
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 3 }
+    },
+    "tier": { "type": ["integer", "null"], "minimum": 0, "maximum": 3, "description": "Null when permissions denied the action." },
+    "tier_name": { "type": "string" },
+    "decision": { "enum": ["act", "act_and_notify", "propose_and_wait", "refuse_and_escalate", "deny"] },
+    "rules_applied": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "approval": {
+      "type": "object",
+      "required": ["required", "approver", "approved_by", "approved_at"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "approver": { "type": ["string", "null"] },
+        "approved_by": { "type": ["string", "null"] },
+        "approved_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "notify": { "type": ["string", "null"] }
+  }
+}

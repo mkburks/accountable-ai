@@ -1,0 +1,70 @@
+{
+  "_comment": "Example policy for a fictional company, Acme Co. Every agent, group and human here is invented.",
+  "thresholds": {
+    "records": [1, 100, 1000],
+    "amount_usd": [0, 500, 10000],
+    "confidence": [0.9, 0.75, 0.6]
+  },
+  "tiering": {
+    "tier1_total": 4,
+    "tier2_total": 8,
+    "tier2_triggers": { "financial_exposure": 2 }
+  },
+  "prohibited_actions": ["contract.sign", "employee.terminate", "backup.delete"],
+  "org_units": {
+    "Acme": { "parent": null, "disabled": false, "group_policy": { "deny_actions": ["backup.delete"] } },
+    "Finance": { "parent": "Acme", "disabled": false, "group_policy": {} },
+    "HR": { "parent": "Acme", "disabled": false, "group_policy": { "deny_actions": ["data.export_external"] } },
+    "Sales": { "parent": "Acme", "disabled": false, "group_policy": { "max_data_sensitivity": "confidential" } },
+    "Labs": { "parent": "Acme", "disabled": true, "group_policy": {} }
+  },
+  "groups": {
+    "Invoice Readers": { "actions": ["invoice.read"] },
+    "Refund Issuers": { "actions": ["refund.issue"] },
+    "Payment Approvers": { "actions": ["payment.approve"] },
+    "Payment Creators": { "actions": ["payment.create"] },
+    "Customer Email Senders": { "actions": ["email.send_customer"] },
+    "CRM Editors": { "actions": ["crm.update"] },
+    "HR Data Handlers": { "actions": ["employee.read", "data.export_external"] }
+  },
+  "humans": {
+    "sarah@acme.example": {
+      "approval_limit_usd": 10000,
+      "actions": ["invoice.read", "refund.issue", "payment.create", "payment.approve", "email.send_customer"]
+    },
+    "omar@acme.example": { "approval_limit_usd": 0, "actions": ["crm.update", "email.send_customer"] },
+    "lee@acme.example": { "approval_limit_usd": 0, "actions": ["employee.read", "data.export_external"] }
+  },
+  "agents": {
+    "agt_refund_bot": {
+      "id": "agt_refund_bot", "owner": "sarah@acme.example", "purpose": "Resolve customer refund tickets",
+      "org_unit": "Finance", "groups": ["Invoice Readers", "Refund Issuers", "Customer Email Senders"],
+      "expires": "2027-03-31", "disabled": false
+    },
+    "agt_ap_clerk": {
+      "id": "agt_ap_clerk", "owner": "sarah@acme.example", "purpose": "Create and approve vendor payments",
+      "org_unit": "Finance", "groups": ["Payment Creators", "Payment Approvers"],
+      "expires": "2027-03-31", "disabled": false
+    },
+    "agt_sdr": {
+      "id": "agt_sdr", "owner": "omar@acme.example", "purpose": "Update CRM after sales calls",
+      "org_unit": "Sales", "groups": ["CRM Editors", "Customer Email Senders"],
+      "expires": "2027-03-31", "disabled": false
+    },
+    "agt_hr_helper": {
+      "id": "agt_hr_helper", "owner": "lee@acme.example", "purpose": "Answer employee benefit questions",
+      "org_unit": "HR", "groups": ["HR Data Handlers"],
+      "expires": "2027-03-31", "disabled": false
+    },
+    "agt_old_pilot": {
+      "id": "agt_old_pilot", "owner": "omar@acme.example", "purpose": "Pilot from last quarter",
+      "org_unit": "Sales", "groups": ["CRM Editors"],
+      "expires": "2026-09-30", "disabled": false
+    },
+    "agt_lab_experiment": {
+      "id": "agt_lab_experiment", "owner": "omar@acme.example", "purpose": "Prototype",
+      "org_unit": "Labs", "groups": ["CRM Editors"],
+      "expires": "2027-03-31", "disabled": false
+    }
+  }
+}

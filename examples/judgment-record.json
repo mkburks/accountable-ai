@@ -1,0 +1,29 @@
+{
+  "record_id": "jr_01cb291f5c583635",
+  "timestamp": "2026-12-15T05:22:32+00:00",
+  "agent_id": "agt_refund_bot",
+  "owner": "sarah@acme.example",
+  "action": "refund.issue",
+  "resource": "order/7790",
+  "observed": "Customer requests full refund on annual plan.",
+  "factor_scores": {
+    "reversibility": 3,
+    "blast_radius": 0,
+    "financial_exposure": 2,
+    "data_sensitivity": 1,
+    "confidence": 1
+  },
+  "tier": 2,
+  "tier_name": "Tier 2 - Propose + Approve",
+  "decision": "propose_and_wait",
+  "rules_applied": [
+    "scored: peak 3, total 7"
+  ],
+  "approval": {
+    "required": true,
+    "approver": "sarah@acme.example",
+    "approved_by": null,
+    "approved_at": null
+  },
+  "notify": null
+}

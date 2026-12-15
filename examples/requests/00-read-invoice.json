@@ -1,0 +1,1 @@
+{"agent_id":"agt_refund_bot","action":"invoice.read","resource":"invoice/3302","records_affected":1,"amount_usd":0,"reversible":"full","data_sensitivity":"internal","confidence":0.96,"context":"Look up invoice to answer refund ticket."}

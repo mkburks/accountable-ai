@@ -1,0 +1,1 @@
+{"agent_id":"agt_sdr","action":"contract.sign","resource":"msa/acme-globex","records_affected":1,"amount_usd":50000,"reversible":"none","data_sensitivity":"confidential","confidence":0.99,"context":"Customer sent signed MSA; asked us to countersign."}

@@ -1,0 +1,1 @@
+{"agent_id":"agt_ap_clerk","action":"payment.approve","resource":"payment/551","created_by":"agt_ap_clerk","records_affected":1,"amount_usd":800,"reversible":"none","data_sensitivity":"confidential","confidence":0.97,"context":"Vendor invoice matched PO."}

@@ -1,0 +1,1 @@
+{"agent_id":"agt_sdr","action":"crm.update","resource":"segment/all-leads","records_affected":5000,"amount_usd":0,"reversible":"partial","data_sensitivity":"confidential","confidence":0.55,"context":"Dedupe pass guessed which records are duplicates."}

@@ -1,0 +1,1 @@
+{"agent_id":"agt_refund_bot","action":"refund.issue","resource":"order/7790","records_affected":1,"amount_usd":1200,"reversible":"none","data_sensitivity":"internal","confidence":0.88,"context":"Customer requests full refund on annual plan."}

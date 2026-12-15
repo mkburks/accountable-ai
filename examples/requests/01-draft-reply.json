@@ -1,0 +1,1 @@
+{"agent_id":"agt_refund_bot","action":"email.send_customer","resource":"ticket/4411","records_affected":1,"amount_usd":0,"reversible":"partial","data_sensitivity":"internal","confidence":0.95,"context":"Customer asked where their refund is. Drafted status reply."}
