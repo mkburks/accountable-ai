@@ -4,7 +4,7 @@
 
 **A governance framework, a working policy engine, and a Claude skill for companies that let AI agents take real actions.**
 
-![tests](https://github.com/mkburks/accountable-ai/actions/workflows/tests.yml/badge.svg) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
+![tests](https://github.com/myblackguard/accountable-ai/actions/workflows/tests.yml/badge.svg) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
 Your agents can refund customers, update the CRM and email vendors. Can you answer these three questions for every action?
 
@@ -26,7 +26,7 @@ This repo answers all three, in code.
 ## See it run
 
 ```bash
-git clone https://github.com/mkburks/accountable-ai.git
+git clone https://github.com/myblackguard/accountable-ai.git
 cd accountable-ai
 python tools/judge.py --policy examples/policy.json --demo
 ```
@@ -101,6 +101,6 @@ python -m unittest discover tests -v
 ## Built by
 
 **Michael Burks Jr.** I build AI agents, Claude skills and operator dashboards, and I help companies put guardrails on them.
-More work: [github.com/mkburks](https://github.com/mkburks)
+More work: [github.com/myblackguard](https://github.com/myblackguard)
 
 Which of your agents would fail the delegation check today?

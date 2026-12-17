@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/mkburks/accountable-ai/schemas/judgment-record.schema.json",
+  "$id": "https://github.com/myblackguard/accountable-ai/schemas/judgment-record.schema.json",
   "title": "Judgment Record",
   "description": "Audit receipt for one action an AI agent attempted.",
   "type": "object",
